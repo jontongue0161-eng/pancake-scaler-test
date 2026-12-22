@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Pancake Scaler</title>
+  <style>
+    body { margin: 0; font-family: 'Segoe UI', sans-serif; background: #eef4ef; color: #1f2d24; text-align: center; }
+    header { background: #2f6f4f; color: #fff; padding: 40px 16px; }
+    h1 { font-size: 46px; margin: 0 0 8px; }
+    .card { background: #fff; width: 520px; margin: 36px auto; padding: 24px 32px; border-radius: 16px; font-size: 24px; box-shadow: 0 8px 24px #0002; }
+    button { font-size: 28px; width: 56px; height: 56px; border-radius: 28px; border: 0; background: #2f6f4f; color: #fff; }
+    ul { list-style: none; padding: 0; text-align: left; }
+    li { padding: 10px 0; border-bottom: 1px solid #dde6df; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Pancake Scaler</h1>
+    <p>Ingredient amounts for any number of people</p>
+  </header>
+  <div class="card">
+    <button id="less">-</button> &nbsp; <b id="n">4</b> servings &nbsp; <button id="more">+</button>
+    <ul>
+      <li data-q="200" data-u="g plain flour">g plain flour</li>
+      <li data-q="2" data-u="eggs">eggs</li>
+      <li data-q="300" data-u="ml milk">ml milk</li>
+      <li data-q="20" data-u="g butter">g butter</li>
+      <li data-q="1" data-u="pinch of salt">pinch of salt</li>
+    </ul>
+  </div>
+  <script>
+    let n = 4;
+    function show() {
+      document.getElementById('n').textContent = n;
+      for (const item of document.querySelectorAll('li'))
+        item.textContent = Math.round(item.dataset.q * n / 4 * 10) / 10 + ' ' + item.dataset.u;
+    }
+    document.getElementById('less').onclick = () => { if (n > 1) n--; show(); };
+    document.getElementById('more').onclick = () => { n++; show(); };
+    show();
+  </script>
+</body>
+</html>
